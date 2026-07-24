@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missão Qualidade — Salve a Fábrica</title>
+    <meta
+      name="description"
+      content="Jogo educativo multiplayer de Gestão da Qualidade. Crie uma sala, convide colegas e enfrentem juntos os desafios da fábrica."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="crt-theme">
+    <!-- Overlay CRT Scanlines and CRT Curvature Vignette -->
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="crt-vignette" aria-hidden="true"></div>
+
+    <div class="crt-frame">
+      <!-- CRT Terminal Bezel Header -->
+      <header class="crt-header">
+        <div class="crt-title">
+          <span class="crt-led online">●</span> OS_TERMINAL [v2.00] ::
+          C:\MISSÃO_QUALIDADE\FACTORY.EXE
+        </div>
+        <div class="crt-status-bar">
+          <button id="nav-home" class="crt-tag crt-btn-nav">🏠 Início</button>
+          <button id="nav-ranking" class="crt-tag crt-btn-nav glow-amber">
+            🏆 Ranking
+          </button>
+          <button id="nav-admin" class="crt-tag crt-btn-nav glow-cyan">
+            🔒 Admin
+          </button>
+          <span class="crt-controls">[ _ ] [ ▢ ] [ X ]</span>
+        </div>
+      </header>
+
+      <div class="app">
+        <!-- ===================== MENU ===================== -->
+        <section id="menu" class="screen active">
+          <div class="glass panel-hero">
+            <p class="eyebrow">Jogo educativo multiplayer</p>
+            <h1>
+              Missão Qualidade<br /><span class="accent">Salve a Fábrica</span>
+            </h1>
+            <p class="hero-description">
+              Reúna sua turma, crie uma sala e enfrentem juntos os desafios da
+              fábrica usando Pareto, Kaizen, 5S e Matriz GUT. Cada jogador entra
+              pelo próprio dispositivo.
+            </p>
+            <div class="menu-actions">
+              <button id="btn-criar" class="aqua aqua-primary">
+                Criar sala
+              </button>
+              <button id="btn-entrar" class="aqua">Entrar com código</button>
+              <button id="btn-solo" class="aqua aqua-green">
+                Jogar Solo (Offline)
+              </button>
+              <button id="btn-ranking" class="aqua aqua-amber">
+                🏆 Ranking de Jogadores
+              </button>
+              <button id="btn-admin" class="aqua aqua-cyan">
+                🔒 Painel do Administrador
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== ENTRAR COM CÓDIGO ===================== -->
+        <section id="entrar" class="screen">
+          <div class="glass panel-center">
+            <p class="eyebrow">Entrar em uma sala</p>
+            <h2>Digite o código da partida</h2>
+            <input
+              id="input-codigo"
+              class="aqua-input codigo-input"
+              type="text"
+              maxlength="5"
+              placeholder="ABCDE"
+              autocomplete="off"
+            />
+            <div class="menu-actions">
+              <button id="btn-voltar-entrar" class="aqua">Voltar</button>
+              <button id="btn-confirmar-codigo" class="aqua aqua-primary">
+                Continuar
+              </button>
+            </div>
+            <p id="entrar-erro" class="erro-msg"></p>
+          </div>
+        </section>
+
+        <!-- ===================== ESCOLHA (nome + avatar) ===================== -->
+        <section id="escolha" class="screen">
+          <div class="glass panel-center">
+            <p class="eyebrow">Seu personagem</p>
+            <h2>Como você quer aparecer?</h2>
+            <div class="field-group">
+              <label for="nome-jogador">Seu nome</label>
+              <input
+                id="nome-jogador"
+                class="aqua-input"
+                type="text"
+                maxlength="18"
+                placeholder="Ex: Ana"
+              />
+            </div>
+            <div class="field-group">
+              <label>Escolha um avatar</label>
+              <div id="avatar-grid" class="avatar-grid"></div>
+            </div>
+            <div class="menu-actions">
+              <button id="btn-voltar-escolha" class="aqua">Voltar</button>
+              <button id="btn-entrar-lobby" class="aqua aqua-primary">
+                Entrar no lobby
+              </button>
+            </div>
+            <p id="escolha-erro" class="erro-msg"></p>
+          </div>
+        </section>
+
+        <!-- ===================== LOBBY ===================== -->
+        <section id="lobby" class="screen">
+          <div class="glass">
+            <div class="topbar">
+              <div>
+                <p class="eyebrow">
+                  Sala <span id="sala-codigo" class="chip"></span>
+                </p>
+                <h2>Lobby de jogadores</h2>
+                <p class="lobby-hint">
+                  Compartilhe o código acima com os outros jogadores. Todos veem
+                  quem entra em tempo real.
+                </p>
+              </div>
+              <div class="topbar-stats">
+                <div class="stat-glass">
+                  <span class="stat-label">Jogadores</span>
+                  <strong id="lobby-count">0</strong>
+                </div>
+                <div class="stat-glass">
+                  <span class="stat-label">Status</span>
+                  <strong id="lobby-status">Aguardando</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="player-list" class="player-grid"></div>
+
+            <div class="lobby-actions">
+              <button id="btn-sair-sala" class="aqua">Sair da sala</button>
+              <button id="btn-pronto" class="aqua aqua-primary">
+                Estou pronto
+              </button>
+              <button id="btn-iniciar-partida" class="aqua aqua-green" hidden>
+                Iniciar partida
+              </button>
+            </div>
+            <p id="lobby-info" class="lobby-hint"></p>
+          </div>
+        </section>
+
+        <!-- ===================== JOGO ===================== -->
+        <section id="jogo" class="screen">
+          <div class="glass game-top">
+            <div>
+              <p class="eyebrow">
+                Sala <span id="jogo-codigo" class="chip"></span>
+              </p>
+              <h2 id="turno-de">Vez de: —</h2>
+            </div>
+            <div class="topbar-stats">
+              <div class="stat-glass">
+                <span class="stat-label">❤️ Vidas</span
+                ><strong id="meu-vidas">3</strong>
+              </div>
+              <div class="stat-glass">
+                <span class="stat-label">⭐ Pontos</span
+                ><strong id="meu-pontos">0</strong>
+              </div>
+              <div class="stat-glass">
+                <span class="stat-label">📍 Casa</span
+                ><strong id="meu-casa">Entrada</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-layout">
+            <div class="glass board-panel">
+              <div class="board-actions">
+                <button id="btn-dado" class="aqua aqua-primary" disabled>
+                  🎲 Rolar dado
+                </button>
+                <div id="resultado-dado" class="dice-chip">
+                  Aguardando início...
+                </div>
+              </div>
+              <div class="board-shell">
+                <div id="board" class="board"></div>
+              </div>
+              <div id="players-mini" class="players-mini"></div>
+            </div>
+
+            <div class="glass challenge-panel">
+              <p class="eyebrow">Desafio</p>
+              <h3 id="titulo-desafio">
+                Aguardando o próximo jogador rolar o dado
+              </h3>
+              <p id="descricao-situacao" class="descricao">
+                A partida começou — quem está na vez rola o dado.
+              </p>
+
+              <div id="desafio-card" class="desafio-card" hidden>
+                <p id="situacao" class="question-text"></p>
+                <div class="timer-box">
+                  Tempo: <span id="timer-remaining">30</span>s
+                </div>
+                <div id="opcoes-container" class="options-list"></div>
+                <button id="btn-confirmar" class="aqua aqua-primary" disabled>
+                  Confirmar resposta
+                </button>
+                <div id="feedback" class="feedback-box"></div>
+              </div>
+
+              <div id="log-eventos" class="log-eventos"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== FIM ===================== -->
+        <section id="fim" class="screen">
+          <div class="glass panel-center">
+            <p class="eyebrow">Partida encerrada</p>
+            <h2 id="titulo-final">Missão concluída!</h2>
+            <div id="ranking-final" class="ranking"></div>
+            <button id="btn-voltar-menu" class="aqua aqua-primary">
+              Voltar ao início
+            </button>
+          </div>
+        </section>
+
+        <!-- ===================== RANKING GLOBAL ===================== -->
+        <section id="ranking-screen" class="screen">
+          <div class="glass panel-center">
+            <p class="eyebrow">Hall da Fama & Recordes</p>
+            <h2>🏆 Ranking de Jogadores</h2>
+            <p class="descricao">
+              Os melhores especialistas em Qualidade, Kaizen e Ferramentas da
+              Fábrica.
+            </p>
+            <div id="lista-ranking-global" class="ranking">
+              <!-- Preenchido via JS -->
+            </div>
+            <div class="menu-actions">
+              <button id="btn-voltar-ranking" class="aqua aqua-primary">
+                Voltar ao Menu
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== LOGIN ADMIN ===================== -->
+        <section id="admin-login-screen" class="screen">
+          <div class="glass panel-center">
+            <p class="eyebrow">Acesso Restrito ao Sistema</p>
+            <h2>🔒 Autenticação do Administrador</h2>
+            <p class="descricao">
+              Insira a senha mestra para acessar o monitor de partidas em tempo
+              real.
+            </p>
+            <div class="field-group">
+              <label for="input-admin-pass">Senha de Administrador</label>
+              <input
+                id="input-admin-pass"
+                class="aqua-input codigo-input"
+                type="password"
+                placeholder="******"
+                autocomplete="off"
+              />
+            </div>
+            <div class="menu-actions">
+              <button id="btn-voltar-admin-login" class="aqua">Voltar</button>
+              <button id="btn-confirmar-admin" class="aqua aqua-primary">
+                Entrar no Painel
+              </button>
+            </div>
+            <p id="admin-login-erro" class="erro-msg"></p>
+          </div>
+        </section>
+
+        <!-- ===================== PAINEL ADMIN / MONITOR ===================== -->
+        <section id="admin-panel-screen" class="screen">
+          <div class="glass">
+            <div class="topbar">
+              <div>
+                <p class="eyebrow">Terminal de Controle Mestre</p>
+                <h2>🔒 Monitor de Partidas [SYS_ADMIN]</h2>
+              </div>
+              <div class="topbar-stats">
+                <div class="stat-glass">
+                  <span class="stat-label">📡 Salas</span>
+                  <strong id="admin-stat-salas">0</strong>
+                </div>
+                <div class="stat-glass">
+                  <span class="stat-label">👥 Online</span>
+                  <strong id="admin-stat-jogadores">0</strong>
+                </div>
+                <div class="stat-glass">
+                  <span class="stat-label">⚙️ Ativas</span>
+                  <strong id="admin-stat-ativas">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="admin-actions-bar"
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                gap: 12px;
+                align-items: center;
+              "
+            >
+              <button id="btn-admin-refresh" class="aqua aqua-primary">
+                🔄 Atualizar Monitor
+              </button>
+              <button id="btn-admin-sair" class="aqua">
+                🚪 Sair do Painel Admin
+              </button>
+              <span
+                id="admin-status-msg"
+                class="glow-green"
+                style="font-size: 0.9rem"
+                >● Monitorando em tempo real</span
+              >
+            </div>
+
+            <div id="admin-salas-container" class="admin-salas-grid">
+              <!-- Lista de salas ativas preenchida via JS -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

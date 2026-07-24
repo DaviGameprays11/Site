@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7ecfff" />
+      <stop offset="1" stop-color="#0a6ec9" />
+    </linearGradient>
+    <linearGradient id="grass" x1="32" y1="43" x2="32" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9aea72" />
+      <stop offset="1" stop-color="#2f9e2f" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#sky)" />
+  <path d="M2 45c11-5 20-5 30 0 10 5 19 5 30 0v17H2V45Z" fill="url(#grass)" />
+  <path d="M13 45V27h8v8l10-7v7l10-7v17H13Z" fill="#fff" stroke="#0b3a63" stroke-linejoin="round" stroke-width="2.5" />
+  <path d="M18 27v-9h8v13" fill="#fff" stroke="#0b3a63" stroke-linejoin="round" stroke-width="2.5" />
+  <path d="M18 41h5m5 0h5m5 0h3" stroke="#7ecfff" stroke-linecap="round" stroke-width="3" />
+  <circle cx="47" cy="18" r="11" fill="#7ed957" stroke="#fff" stroke-width="2.5" />
+  <path d="m42 18 3.2 3.2L52 14.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" />
+</svg>

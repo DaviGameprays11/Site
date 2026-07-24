@@ -1,0 +1,6 @@
+{
+  "name": "Missão Qualidade - Salve a Fábrica",
+  "description": "Jogo educativo multiplayer de Gestão da Qualidade com Pareto, Kaizen, 5S e Matriz GUT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
